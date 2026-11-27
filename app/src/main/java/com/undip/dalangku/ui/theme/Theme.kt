@@ -51,13 +51,11 @@ private val DalangkuLightColorScheme = lightColorScheme(
     onError = Color.White
 )
 
-object DalangkuTheme {
-    val colors: DalangkuExtendedColors
+object DalangkuColors {
+    val current: DalangkuExtendedColors
         @Composable
         get() = LocalDalangkuColors.current
-}
-
-/**
+}/**
  * High-contrast accessible Wayang theme supporting dynamic text scaling ([largeText] = 1.25x).
  * Dynamic system colors are intentionally disabled to preserve strict low-vision contrast ratios.
  */

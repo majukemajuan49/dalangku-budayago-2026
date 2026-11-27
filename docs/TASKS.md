@@ -16,7 +16,7 @@ Kerjakan fase demi fase secara berurutan. Pastikan project dapat di-compile (`.\
   3. Implementasikan `HybridAudioPlayer` (putar file lokal via Media3 ExoPlayer jika `audio_asset` terisi; fallback ke Android `TextToSpeech` `id-ID` dengan `speechRate` dinamis jika kosong; terapkan AudioFocus & deteksi TalkBack).
   4. Implementasikan `VoiceRecorderManager` (rekam `.m4a` ke `filesDir/recordings/`, maks 30 detik, timer callback) dan `RecordingRepository` (simpan, baca daftar, hapus fisik file, share via `FileProvider`).
 
-- [ ] **Fase 3: UI Alur Pembuka, Beranda & Panggung Cerita**
+- [x] **Fase 3: UI Alur Pembuka, Beranda & Panggung Cerita**
   1. Bangun `OpeningScreen` dan `HomeScreen` + `BottomNavBar` + tombol ikon Pengaturan Aksesibilitas & Baca Petunjuk.
   2. Bangun `StoryListScreen` (menampilkan Ep 1 aktif dan Ep 2 terkunci oleh Cultural Gate).
   3. Bangun `StoryDetailScreen` (menampilkan disclaimer adaptasi + kartu metadata Cultural Gate: asal, sumber, izin, peninjau).
