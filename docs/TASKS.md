@@ -28,7 +28,7 @@ Kerjakan fase demi fase secara berurutan. Pastikan project dapat di-compile (`.\
   3. Bangun `MissionScreen` untuk 3 soal berurutan (Gong, Kendang, Saron) dengan progres bar aksesibel, pemutaran `.wav` via ExoPlayer, umpan balik suara + teks + getar, dan ringkasan selesai.
   4. Bangun `AccessibilityScreen` (4 kontrol pengaturan + tombol dialog Panduan Pendamping).
 
-- [ ] **Fase 5: Audit Aksesibilitas TalkBack & Verifikasi Akhir**
+- [x] **Fase 5: Audit Aksesibilitas TalkBack & Verifikasi Akhir**
   1. Periksa seluruh layar: target sentuh >= 48dp, `contentDescription` bahasa Indonesia pada semua ikon, `heading()` pada judul layar, `liveRegion` pada status dinamis.
   2. Verifikasi tidak ada audio bocor saat pindah layar atau app di-background.
   3. Jalankan `.\gradlew.bat assembleDebug` dan pastikan zero error.

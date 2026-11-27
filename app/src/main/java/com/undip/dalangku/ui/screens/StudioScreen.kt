@@ -241,6 +241,7 @@ fun StudioScreen(
             },
             confirmButton = {
                 TextButton(
+                    modifier = Modifier.heightIn(min = 48.dp),
                     onClick = {
                         val file = draftFile
                         if (file != null && file.exists()) {
@@ -266,7 +267,10 @@ fun StudioScreen(
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showSaveDialog = false }) {
+                TextButton(
+                    onClick = { showSaveDialog = false },
+                    modifier = Modifier.heightIn(min = 48.dp)
+                ) {
                     Text("Batal", style = MaterialTheme.typography.labelLarge)
                 }
             }
@@ -279,7 +283,11 @@ fun StudioScreen(
                 title = "Studio Dalang",
                 showBackButton = false,
                 showReadGuideButton = true,
-                onReadGuideClick = onReadGuideClick
+                onReadGuideClick = {
+                    if (!isRecording) {
+                        onReadGuideClick()
+                    }
+                }
             )
         },
         bottomBar = {

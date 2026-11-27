@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -36,9 +37,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.undip.dalangku.audio.HapticFeedbackManager
@@ -172,10 +171,7 @@ fun StoryPlayerScreen(
                     Text(
                         text = formatTime(elapsedMs),
                         style = MaterialTheme.typography.labelMedium,
-                        color = DalangkuColors.current.mutedText,
-                        modifier = Modifier.semantics {
-                            liveRegion = LiveRegionMode.Polite
-                        }
+                        color = DalangkuColors.current.mutedText
                     )
                     val totalMs = max(1L, audioPlayer.durationMs.takeIf { it > 0 }
                         ?: (scene.durationSec * 1000L))
@@ -203,7 +199,7 @@ fun StoryPlayerScreen(
                         )
                         isPlaying = true
                     },
-                    modifier = Modifier.height(52.dp)
+                    modifier = Modifier.heightIn(min = 52.dp)
                 ) {
                     Icon(
                         imageVector = Icons.Filled.RecordVoiceOver,
@@ -268,7 +264,7 @@ fun StoryPlayerScreen(
                         containerColor = DalangkuColors.current.pillSurface,
                         contentColor = DalangkuColors.current.ochreAccent
                     ),
-                    modifier = Modifier.height(52.dp)
+                    modifier = Modifier.heightIn(min = 52.dp)
                 ) {
                     Icon(
                         imageVector = Icons.Filled.Replay,

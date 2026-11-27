@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -120,6 +121,7 @@ fun RecordingsScreen(
             },
             confirmButton = {
                 TextButton(
+                    modifier = Modifier.heightIn(min = 48.dp),
                     onClick = {
                         if (playingId == target.id) {
                             audioPlayer.stopAll()
@@ -136,7 +138,10 @@ fun RecordingsScreen(
                 }
             },
             dismissButton = {
-                TextButton(onClick = { itemToDelete = null }) {
+                TextButton(
+                    onClick = { itemToDelete = null },
+                    modifier = Modifier.heightIn(min = 48.dp)
+                ) {
                     Text("Batal", style = MaterialTheme.typography.labelLarge)
                 }
             }
@@ -367,7 +372,7 @@ private fun RecordingCard(
 
                 OutlinedButton(
                     onClick = onDeleteClick,
-                    modifier = Modifier.heightIn(min = 48.dp)
+                    modifier = Modifier.defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
                 ) {
                     Icon(
                         imageVector = Icons.Filled.Delete,

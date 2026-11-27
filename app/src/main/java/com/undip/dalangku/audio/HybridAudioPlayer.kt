@@ -44,7 +44,7 @@ class HybridAudioPlayer(private val context: Context) {
         tts = TextToSpeech(context) { status ->
             ttsReady = status == TextToSpeech.SUCCESS
             if (ttsReady) {
-                tts?.language = Locale("id", "ID")
+                tts?.language = Locale.forLanguageTag("id-ID")
             }
         }
     }

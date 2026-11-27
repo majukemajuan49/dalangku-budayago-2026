@@ -73,12 +73,12 @@ fun DalangkuApp() {
             onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
         }
 
-        // Hentikan audio saat berpindah layar (route change)
+        // Hentikan audio saat berpindah layar (backStackEntry change)
         val backStackEntry by navController.currentBackStackEntryAsState()
-        val currentRoute = backStackEntry?.destination?.route ?: "opening"
-        DisposableEffect(currentRoute) {
+        val currentEntryId = backStackEntry?.id ?: ""
+        DisposableEffect(currentEntryId) {
             onDispose {
-                // stopAll dipanggil setiap kali route di-dispose (layar ditinggalkan)
+                // stopAll dipanggil setiap kali layar ditinggalkan
                 container.hybridAudioPlayer.stopAll()
             }
         }

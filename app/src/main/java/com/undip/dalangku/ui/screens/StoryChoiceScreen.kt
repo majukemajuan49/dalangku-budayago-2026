@@ -32,6 +32,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -95,7 +96,8 @@ fun StoryChoiceScreen(
             Text(
                 text = choicePrompt,
                 style = MaterialTheme.typography.bodyLarge,
-                color = InkText
+                color = InkText,
+                modifier = Modifier.semantics { heading() }
             )
 
             // Pesan status pilihan (LiveRegion agar TalkBack membacakannya otomatis)

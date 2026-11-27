@@ -111,7 +111,11 @@ private fun EpisodeCard(episode: Episode, onClick: () -> Unit) {
         onClick = onClick,
         enabled = episode.isPlayable,
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = cardBg),
+        colors = CardDefaults.cardColors(
+            containerColor = cardBg,
+            disabledContainerColor = cardBg,
+            disabledContentColor = InkText
+        ),
         elevation = CardDefaults.cardElevation(
             defaultElevation = if (episode.isPlayable) 2.dp else 0.dp
         ),
