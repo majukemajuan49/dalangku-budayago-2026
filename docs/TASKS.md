@@ -22,7 +22,7 @@ Kerjakan fase demi fase secara berurutan. Pastikan project dapat di-compile (`.\
   3. Bangun `StoryDetailScreen` (menampilkan disclaimer adaptasi + kartu metadata Cultural Gate: asal, sumber, izin, peninjau).
   4. Bangun `StoryPlayerScreen` dan `StoryChoiceScreen` terhubung ke `HybridAudioPlayer` dan `HapticFeedbackManager`. Pastikan tombol Play/Pause, Ulangi, dan percabangan A/B berjalan penuh.
 
-- [ ] **Fase 4: UI Studio Dalang, Hasil Karya, Misi Budaya & Aksesibilitas**
+- [x] **Fase 4: UI Studio Dalang, Hasil Karya, Misi Budaya & Aksesibilitas**
   1. Bangun `StudioScreen` lengkap dengan runtime permission `RECORD_AUDIO`, rekam maks 30 detik, putar pratinjau, hapus, dan simpan permanen ke `RecordingRepository`.
   2. Bangun `RecordingsScreen` (daftar rekaman tersimpan, putar, hapus permanen, dan tombol Ekspor yang membuka `GuardianGateDialog` sebelum memanggil Share Sheet).
   3. Bangun `MissionScreen` untuk 3 soal berurutan (Gong, Kendang, Saron) dengan progres bar aksesibel, pemutaran `.wav` via ExoPlayer, umpan balik suara + teks + getar, dan ringkasan selesai.

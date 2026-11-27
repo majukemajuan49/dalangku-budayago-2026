@@ -59,11 +59,14 @@ fun DalangkuApp() {
         val navController = rememberNavController()
         val lifecycleOwner = LocalLifecycleOwner.current
 
-        // Hentikan semua audio saat app di-background (ON_STOP)
+        // Hentikan semua audio & rekaman aktif saat app di-background (ON_STOP)
         DisposableEffect(lifecycleOwner) {
             val observer = LifecycleEventObserver { _, event ->
                 if (event == Lifecycle.Event.ON_STOP) {
                     container.hybridAudioPlayer.stopAll()
+                    if (container.voiceRecorderManager.state == com.undip.dalangku.audio.VoiceRecorderManager.State.RECORDING) {
+                        container.voiceRecorderManager.cancel()
+                    }
                 }
             }
             lifecycleOwner.lifecycle.addObserver(observer)
@@ -233,49 +236,91 @@ fun DalangkuApp() {
                 }
             }
 
-            // ── Studio (Placeholder Fase 4) ──────────
+            // ── Studio Dalang ────────────────────────
             composable("studio") {
                 StudioScreen(
+                    recorderManager = container.voiceRecorderManager,
+                    recordingRepository = container.recordingRepository,
+                    audioPlayer = container.hybridAudioPlayer,
+                    haptic = container.hapticFeedbackManager,
                     currentRoute = "studio",
                     onNavigate = { route ->
                         when (route) {
                             "home" -> navController.navigate("home") {
                                 popUpTo("home") { inclusive = true }
                             }
-                            "story_list" -> navController.navigate("story_list")
-                            "mission" -> navController.navigate("mission")
+                            "story_list" -> navController.navigate("story_list") { launchSingleTop = true }
+                            "mission" -> navController.navigate("mission") { launchSingleTop = true }
                         }
+                    },
+                    onNavigateToRecordings = {
+                        navController.navigate("recordings") { launchSingleTop = true }
+                    },
+                    onReadGuideClick = {
+                        container.hybridAudioPlayer.speakText(
+                            "Studio Dalang. Tekan tombol tengah untuk merekam suara hingga 30 detik, lalu putar atau simpan karyamu.",
+                            settings.speechRate
+                        )
                     }
                 )
             }
 
-            // ── Mission (Placeholder Fase 4) ─────────
+            // ── Misi Budaya ──────────────────────────
             composable("mission") {
+                val missions = remember { container.contentRepository.getMissions() }
                 MissionScreen(
+                    questions = missions,
+                    audioPlayer = container.hybridAudioPlayer,
+                    settings = settings,
+                    haptic = container.hapticFeedbackManager,
                     currentRoute = "mission",
                     onNavigate = { route ->
                         when (route) {
                             "home" -> navController.navigate("home") {
                                 popUpTo("home") { inclusive = true }
                             }
-                            "story_list" -> navController.navigate("story_list")
-                            "studio" -> navController.navigate("studio")
+                            "story_list" -> navController.navigate("story_list") { launchSingleTop = true }
+                            "studio" -> navController.navigate("studio") { launchSingleTop = true }
                         }
+                    },
+                    onReadGuideClick = {
+                        container.hybridAudioPlayer.speakText(
+                            "Misi Budaya. Tekan Putar bunyi untuk mendengarkan instrumen gamelan, lalu pilih jawaban A, B, atau C.",
+                            settings.speechRate
+                        )
                     }
                 )
             }
 
-            // ── Accessibility (Placeholder Fase 4) ───
+            // ── Pengaturan Aksesibilitas ─────────────
             composable("accessibility") {
                 AccessibilityScreen(
-                    onBack = { navController.popBackStack() }
+                    settings = settings,
+                    settingsRepository = container.settingsRepository,
+                    haptic = container.hapticFeedbackManager,
+                    onBack = { navController.popBackStack() },
+                    onReadGuideClick = {
+                        container.hybridAudioPlayer.speakText(
+                            "Pengaturan Aksesibilitas. Atur suara otomatis, getar, kecepatan narasi, mode teks besar, atau buka Panduan Pendamping.",
+                            settings.speechRate
+                        )
+                    }
                 )
             }
 
-            // ── Recordings (Placeholder Fase 4) ──────
+            // ── Hasil Karya (Daftar Rekaman) ─────────
             composable("recordings") {
                 RecordingsScreen(
-                    onBack = { navController.popBackStack() }
+                    recordingRepository = container.recordingRepository,
+                    audioPlayer = container.hybridAudioPlayer,
+                    haptic = container.hapticFeedbackManager,
+                    onBack = { navController.popBackStack() },
+                    onReadGuideClick = {
+                        container.hybridAudioPlayer.speakText(
+                            "Daftar Hasil Karya. Putar, hapus, atau ekspor rekaman suaramu bersama pendamping.",
+                            settings.speechRate
+                        )
+                    }
                 )
             }
         }
