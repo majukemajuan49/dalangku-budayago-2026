@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "questions": [
+    {
+      "id": "q1_gong",
+      "instrument_key": "gong",
+      "audio_asset": "audio/gamelan_gong.wav",
+      "prompt": "Instrumen apa yang terdengar?",
+      "options": [
+        { "key": "kendang", "letter": "A", "label": "Kendang" },
+        { "key": "gong", "letter": "B", "label": "Gong" },
+        { "key": "saron", "letter": "C", "label": "Saron" }
+      ],
+      "correct_key": "gong",
+      "feedback_correct": "Tepat! Gong ageng berbunyi dalam dan bergema lama, penanda akhir satu gending.",
+      "feedback_wrong": "Belum tepat. Putar bunyi lagi dan dengarkan: bunyinya dalam dan bergema lama.",
+      "review_status": "approved"
+    },
+    {
+      "id": "q2_kendang",
+      "instrument_key": "kendang",
+      "audio_asset": "audio/gamelan_kendang.wav",
+      "prompt": "Instrumen pengatur irama apa yang terdengar?",
+      "options": [
+        { "key": "saron", "letter": "A", "label": "Saron" },
+        { "key": "kendang", "letter": "B", "label": "Kendang" },
+        { "key": "gong", "letter": "C", "label": "Gong" }
+      ],
+      "correct_key": "kendang",
+      "feedback_correct": "Tepat! Kendang berbunyi ritmis dan tegas, berfungsi mengatur tempo dan irama gamelan.",
+      "feedback_wrong": "Belum tepat. Dengarkan lagi: bunyinya berketuk cepat dan ritmis seperti tabuhan.",
+      "review_status": "approved"
+    },
+    {
+      "id": "q3_saron",
+      "instrument_key": "saron",
+      "audio_asset": "audio/gamelan_saron.wav",
+      "prompt": "Instrumen bilah logam apa yang terdengar?",
+      "options": [
+        { "key": "saron", "letter": "A", "label": "Saron" },
+        { "key": "gong", "letter": "B", "label": "Gong" },
+        { "key": "kendang", "letter": "C", "label": "Kendang" }
+      ],
+      "correct_key": "saron",
+      "feedback_correct": "Tepat! Saron terbuat dari bilah logam yang menghasilkan nada melodi nyaring dan jernih.",
+      "feedback_wrong": "Belum tepat. Putar lagi dan rasakan nada logamnya yang nyaring dan berurutan.",
+      "review_status": "approved"
+    }
+  ]
+}
