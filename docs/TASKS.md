@@ -10,7 +10,7 @@ Kerjakan fase demi fase secara berurutan. Pastikan project dapat di-compile (`.\
   5. Buat `DalangkuTheme` sesuai `docs/DESIGN.md` (termasuk dukungan textScale dari pengaturan).
   6. Buat `app/src/main/assets/content/episodes.json` sesuai `docs/ARCHITECTURE.md` dan pindahkan/salin `assets/content/missions.json` ke `app/src/main/assets/content/missions.json`.
 
-- [ ] **Fase 2: Core Data, Audio Engine & Haptics**
+- [x] **Fase 2: Core Data, Audio Engine & Haptics**
   1. Implementasikan `SettingsRepository` (DataStore: `autoVoiceGuide`, `hapticEnabled`, `speechRate`, `largeText`).
   2. Implementasikan `ContentRepository` dengan validasi **Cultural Gate** (`review_status == "approved"` + validasi graf `next_scene_id`).
   3. Implementasikan `HybridAudioPlayer` (putar file lokal via Media3 ExoPlayer jika `audio_asset` terisi; fallback ke Android `TextToSpeech` `id-ID` dengan `speechRate` dinamis jika kosong; terapkan AudioFocus & deteksi TalkBack).
